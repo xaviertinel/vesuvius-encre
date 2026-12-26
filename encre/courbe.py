@@ -51,7 +51,7 @@ def dessiner(resultats, lignes, chemin):
     ax.set_ylabel("AUC sur w035, jamais vu")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=0.25)
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
     fig.savefig(chemin)
 
