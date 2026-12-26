@@ -11,6 +11,7 @@ Protocole du 2026-12-26, écrit avant le premier entraînement.
 - **Tirage** : par blocs de 2,4 mm, au hasard. Pour une graine donnée, les petites parts sont incluses dans les grandes
 - **Répétitions** : 3 graines, soit 15 entraînements. La graine change les blocs et l'initialisation
 - **Réglages** : les mêmes partout, 2 500 itérations, modèle de l'étape 1
+- **Calcul** : demi-précision (fp16) sur T4, 1,85 fois plus rapide que l'étape 1. Sur 25 itérations d'essai, la perte est la même à 4 décimales
 - **Mesure principale** : AUC sur `w035`, avec la version du modèle choisie sur `w044`
 - **Contrôle** : AUC de la dernière itération, sans aucun choix
 - **Limite connue** : `w044` (1,04 cm² annoté) sert à choisir la version, même pour les petites parts. Le coût réel en annotations est donc plus élevé que la part affichée. Le contrôle permet de voir si cela compte

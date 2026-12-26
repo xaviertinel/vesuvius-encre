@@ -50,7 +50,11 @@ def normaliser(x):
     return ((x - x.mean(dims, keepdim=True)) / (x.std(dims, keepdim=True) + 1e-3)).clamp(-5, 5)
 
 
+def natif(ou):
+    """Vrai si le GPU gère le bfloat16. Le T4 l'émule très lentement."""
+    return ou.type == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
+
+
 def calcul(ou):
-    """Calcul allégé en bfloat16, seulement si le GPU le gère vraiment (pas le T4, qui l'émule très lentement)."""
-    natif = ou.type == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
-    return torch.autocast(ou.type, torch.bfloat16, enabled=natif)
+    """Calcul allégé : bfloat16 si le GPU le gère, sinon float16 (à entraîner avec un GradScaler)."""
+    return torch.autocast(ou.type, torch.bfloat16 if natif(ou) else torch.float16, enabled=ou.type == "cuda")

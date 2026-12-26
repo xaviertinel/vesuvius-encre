@@ -14,7 +14,7 @@ from torch.nn import functional as F
 
 from . import segments as seg
 from .mesure import resumer
-from .modele import PROFONDEUR, Lecteur, calcul, normaliser
+from .modele import PROFONDEUR, Lecteur, calcul, natif, normaliser
 from .predire import carte
 
 
@@ -87,6 +87,7 @@ def entrainer(cfg, donnees=None, validation=None):
     modele = Lecteur(cfg["base"]).to(ou)
     moyen = torch.optim.swa_utils.AveragedModel(modele, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(cfg["ema"]))
     opt = torch.optim.AdamW(modele.parameters(), cfg["pas"], weight_decay=0.01)
+    echelle = torch.amp.GradScaler(enabled=ou.type == "cuda" and not natif(ou))
     total, chauffe = cfg["iterations"], max(1, cfg["iterations"] // 20)
     rythme = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda i: min((i + 1) / chauffe, 0.5 * (1 + math.cos(math.pi * min(i / total, 1)))))
@@ -96,6 +97,7 @@ def entrainer(cfg, donnees=None, validation=None):
         e = torch.load(reprise, map_location=ou, weights_only=True)
         modele.load_state_dict(e["modele"]); moyen.load_state_dict(e["moyen"])
         opt.load_state_dict(e["opt"]); rythme.load_state_dict(e["rythme"])
+        echelle.load_state_dict(e["echelle"])
         depart, meilleur, journal = e["i"], e["meilleur"], e["journal"]
         tireur.alea = np.random.default_rng([cfg["graine"], depart])
         print(f"reprise à l'itération {depart}")
@@ -108,9 +110,10 @@ def entrainer(cfg, donnees=None, validation=None):
             score = modele(x)
         l = perte(score.float(), e, m)
         opt.zero_grad(set_to_none=True)
-        l.backward()
+        echelle.scale(l).backward()
+        echelle.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(modele.parameters(), 1.0)
-        opt.step(); rythme.step(); moyen.update_parameters(modele)
+        echelle.step(opt); echelle.update(); rythme.step(); moyen.update_parameters(modele)
         cumul += l.detach()
         fait = i + 1
         if fait % cfg["mesure_tous_les"] == 0 or fait == total:
@@ -128,7 +131,7 @@ def entrainer(cfg, donnees=None, validation=None):
                 torch.save({"modele": moyen.module.state_dict(), "config": cfg, "i": fait}, sortie / "meilleur.pt")
             temporaire = sortie / "dernier.tmp"
             torch.save({"modele": modele.state_dict(), "moyen": moyen.state_dict(), "opt": opt.state_dict(),
-                        "rythme": rythme.state_dict(), "i": fait, "meilleur": meilleur, "journal": journal}, temporaire)
+                        "rythme": rythme.state_dict(), "echelle": echelle.state_dict(), "i": fait, "meilleur": meilleur, "journal": journal}, temporaire)
             temporaire.replace(reprise)
             (sortie / "journal.json").write_text(json.dumps(journal, indent=1))
     torch.save({"modele": moyen.module.state_dict(), "config": cfg, "i": total}, sortie / "final.pt")
