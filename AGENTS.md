@@ -4,7 +4,8 @@ Détecter l'encre dans les rouleaux carbonisés d'Herculanum (Vesuvius Challenge
 
 - `encre/` : code. `colab/` : configurations et lancement. `tests/` : `python -m unittest discover -t . -s tests`
 - `JOURNAL.md` : protocole écrit avant chaque expérience, puis résultats. À lire en arrivant
-- Outil Colab : `~/.local/share/vesuvius-outils/env/bin/colab`. Solde : `colab usage`
+- Outil Colab : `~/.local/share/vesuvius-outils/env/bin/colab`. Solde : `colab usage`. Une seule machine à la fois sur ce compte
+- Lancer : `colab/lancer.sh OUTIL SESSION T4 budget CONFIG GRAINES...`, puis `colab/veille.sh OUTIL MINUTES SESSION` en tâche de fond
 - Rien de lourd sur le Mac de Xav : entraînement et mesures se font sur Colab
 - `w035` est le segment de test. Ne jamais choisir un réglage en regardant son score
 - Ne pas publier de texte caché découvert sans l'accord écrit de Vesuvius Challenge
