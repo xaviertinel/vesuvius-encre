@@ -48,7 +48,7 @@ python -m encre.predire --modele sorties/etape1/meilleur.pt
 
 ## Suite prévue
 
-Mesurer combien d'encre annotée il faut pour lire un segment, puis un rouleau, jamais vu.
+Mesurer combien d'encre annotée il faut pour lire un segment, puis un rouleau, jamais vu. Le protocole et l'avancement sont dans le [journal](JOURNAL.md).
 
 ## Données et citation
 

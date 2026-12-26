@@ -51,6 +51,8 @@ class Tireur:
             k = self.alea.choice(len(self.donnees), p=self.chance)
             v, e, m = self.donnees[k]
             points = self.points[k][int(self.alea.random() < 0.5)]
+            if not len(points):  # segment annoté sans encre, ou sans fond
+                points = max(self.points[k], key=len)
             y, x = divmod(int(points[self.alea.integers(len(points))]), e.shape[1])
             y, x = (int(np.clip(a - self.alea.integers(c), 0, t - c)) for a, t in ((y, e.shape[0]), (x, e.shape[1])))
             z = seg.COUCHE_ANNOTEE - PROFONDEUR // 2 + int(self.alea.integers(-2, 3))
@@ -74,14 +76,14 @@ def perte(score, encre, masque):
     return bce + 0.5 * dice
 
 
-def entrainer(cfg):
+def entrainer(cfg, donnees=None, validation=None):
     torch.manual_seed(cfg["graine"])
     ou = appareil()
     sortie = Path(cfg["sortie"])
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / "config.json").write_text(json.dumps(cfg, indent=2))
-    tireur = Tireur([charger(n, cfg["donnees"], ou) for n in seg.ENTRAINEMENT], cfg["cote"], cfg["graine"])
-    validation = charger(seg.VALIDATION, cfg["donnees"])
+    tireur = Tireur(donnees or [charger(n, cfg["donnees"], ou) for n in seg.ENTRAINEMENT], cfg["cote"], cfg["graine"])
+    validation = validation or charger(seg.VALIDATION, cfg["donnees"])
     modele = Lecteur(cfg["base"]).to(ou)
     moyen = torch.optim.swa_utils.AveragedModel(modele, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(cfg["ema"]))
     opt = torch.optim.AdamW(modele.parameters(), cfg["pas"], weight_decay=0.01)
@@ -129,6 +131,7 @@ def entrainer(cfg):
                         "rythme": rythme.state_dict(), "i": fait, "meilleur": meilleur, "journal": journal}, temporaire)
             temporaire.replace(reprise)
             (sortie / "journal.json").write_text(json.dumps(journal, indent=1))
+    torch.save({"modele": moyen.module.state_dict(), "config": cfg, "i": total}, sortie / "final.pt")
 
 
 if __name__ == "__main__":

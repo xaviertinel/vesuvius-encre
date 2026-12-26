@@ -5,6 +5,7 @@ import numpy as np
 import torch
 
 from encre import segments as seg
+from encre.budget import reduire
 from encre.donnees import zone_dense
 from encre.entrainer import Tireur, perte
 from encre.mesure import auc, comptes, precision_moyenne, resumer
@@ -43,6 +44,30 @@ class Tirage(unittest.TestCase):
             if 0.1 < enc[i].mean() < 0.9:
                 milieu = x[i].mean(0)
                 self.assertGreater(milieu[enc[i] > 0].min(), milieu[enc[i] == 0].max())
+
+
+    def test_segment_sans_encre_ou_sans_annotation(self):
+        v = torch.zeros(28, 200, 200, dtype=torch.uint8)
+        vide = torch.zeros(200, 200, dtype=torch.bool)
+        m = vide.clone(); m[50:100, 50:100] = True
+        _, enc, mas = Tireur([(v, vide, m), (v, vide, vide)], 64, 0).lot(16)
+        self.assertEqual(enc.sum().item(), 0)
+        self.assertTrue((mas.sum((1, 2)) > 0).all())
+
+    def test_parts_emboitees_et_proches_du_but(self):
+        alea = np.random.default_rng(1)
+        masques = [alea.random((2048, 1536)) < 0.6 for _ in range(3)]
+        encres = [alea.random((2048, 1536)) < 0.4 for _ in range(3)]
+        total, avant = sum(m.sum() for m in masques), None
+        for part in (0.05, 0.1, 0.25, 0.5, 1):
+            g = reduire(encres, masques, part, 7)
+            self.assertAlmostEqual(sum(x.sum() for x in g) / total, part, delta=0.02)
+            self.assertTrue(all((x <= m).all() for x, m in zip(g, masques)))
+            if avant:
+                self.assertTrue(all((a <= b).all() for a, b in zip(avant, g)))
+            avant = g
+        autre = reduire(encres, masques, 0.1, 8)
+        self.assertTrue(any((a != b).any() for a, b in zip(autre, reduire(encres, masques, 0.1, 7))))
 
 
 class Modele(unittest.TestCase):
