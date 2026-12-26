@@ -47,6 +47,7 @@ def dessiner(resultats, lignes, chemin):
     ax.set_xticks(x, [f"{v:.2f}".replace(".", ",") for v in x])
     ax.minorticks_off()
     ax.set_ylim(0.5, 0.95)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.2f}".replace(".", ","))
     ax.set_xlabel("Surface annotée pour l'entraînement (cm², échelle log)")
     ax.set_ylabel("AUC sur w035, jamais vu")
     ax.spines[["top", "right"]].set_visible(False)

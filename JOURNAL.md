@@ -17,7 +17,27 @@ Protocole du 2026-12-26, écrit avant le premier entraînement.
 - **Limite connue** : `w044` (1,04 cm² annoté) sert à choisir la version, même pour les petites parts. Le coût réel en annotations est donc plus élevé que la part affichée. Le contrôle permet de voir si cela compte
 - **Ce que l'expérience ne dira pas** : si le modèle marche sur un autre rouleau
 
-Résultats : en cours.
+### Résultats
+
+![Score selon la surface annotée](docs/etape2/courbe.png)
+
+| Part | Surface | AUC moyenne | Min à max (3 essais) | Contrôle, dernière itération |
+|---|---|---|---|---|
+| 100 % | 2,42 cm² | 0,810 | 0,786 à 0,822 | 0,816 |
+| 50 % | 1,23 cm² | 0,772 | 0,752 à 0,791 | 0,791 |
+| 25 % | 0,62 cm² | 0,678 | 0,635 à 0,710 | 0,706 |
+| 10 % | 0,26 cm² | 0,656 | 0,597 à 0,704 | 0,658 |
+| 5 % | 0,13 cm² | 0,596 | 0,566 à 0,613 | 0,589 |
+
+- **Plus d'annotations, meilleur score** : environ 0,05 d'AUC gagné à chaque doublement de la surface, avec ou sans choix de version
+- **Pas de plafond visible** : rien n'indique que 2,42 cm² suffisent. L'expérience ne dit pas ce qui se passe au-delà
+- **Avec 5 %, le modèle apprend peu** : 0,596, contre 0,534 pour la clarté du scan seule
+- **Petites parts instables** : entre 10 % et 25 %, l'écart entre essais dépasse l'écart entre moyennes. On ne peut pas les départager
+- **L'étape 1 était plutôt un bon tirage** : ses 0,850 dépassent les trois essais à 100 %. Son réglage différait (5 000 itérations prévues au lieu de 2 500), et on ne peut pas séparer cet effet du hasard. Le chiffre à retenir pour 2 500 itérations est 0,81
+- **Choisir la version sur `w044` n'aide pas** : la dernière itération fait aussi bien ou mieux en moyenne, sauf à 5 %. Constat fait sur le segment de test, donc à confirmer ailleurs avant de changer la règle
+- **Limites** : un seul segment de test, un seul rouleau, 3 essais par point
+
+Coût : 15 entraînements, un peu moins de 5 h de T4, 6,4 unités Colab. Chiffres bruts dans [docs/etape2](docs/etape2/resultats.json).
 
 ## Étape 1 : la chaîne marche-t-elle ? (2026-12-26)
 

@@ -22,11 +22,19 @@ AUC : 0,5 correspond au hasard, 1 à la perfection. Pour la précision moyenne, 
 
 Entraînement : 2,43 cm² annotés (`w039`, `w040`, `w041`), 1,9 million de paramètres, 59 minutes sur un GPU T4.
 
+**À lire avec prudence** : trois nouveaux entraînements, deux fois plus courts, donnent 0,81 en moyenne (0,786 à 0,822). Le 0,850 est donc plutôt un bon tirage.
+
+## Combien d'encre annotée faut-il ?
+
+![Score selon la surface annotée](docs/etape2/courbe.png)
+
+Quinze entraînements, avec 5 % à 100 % des annotations. Chaque doublement de la surface annotée fait gagner environ 0,05 d'AUC, et aucun plafond n'apparaît à 2,42 cm². Avec 0,13 cm², le modèle fait à peine mieux que la clarté du scan. Tableau, protocole et limites dans le [journal](JOURNAL.md).
+
 ## Limites
 
 - **Ce n'est pas une lecture.** On reconnaît des morceaux de lettres au bon endroit, pas un texte.
 - **Même rouleau.** Le segment de test est nouveau, le rouleau ne l'est pas. Rien ne dit encore que le modèle marche sur un autre.
-- **Un seul entraînement, un seul segment de test.** Sur le segment de validation `w044`, l'AUC n'est que de 0,786 : le score varie beaucoup d'un segment à l'autre, et l'intervalle ci-dessus n'en tient pas compte.
+- **Un seul segment de test.** Sur le segment de validation `w044`, l'AUC de l'étape 1 n'est que de 0,786 : le score varie beaucoup d'un segment à l'autre, et l'intervalle ci-dessus n'en tient pas compte.
 - **Zones annotées seulement.** Ailleurs, le modèle voit aussi des taches qu'on ne peut pas vérifier.
 - **Annotations imparfaites.** La méthode de tracé n'est pas détaillée par la source. Si d'autres modèles ont guidé le tracé, le score mesure en partie un accord avec eux.
 - **Surapprentissage.** La validation plafonne à l'itération 2 500, puis baisse. C'est cette version qui est gardée.
@@ -44,11 +52,11 @@ python -m encre.entrainer --config colab/etape1.json
 python -m encre.predire --modele sorties/etape1/meilleur.pt
 ```
 
-`colab/tout.sh` enchaîne ces étapes sur Google Colab. Les chiffres bruts sont dans [docs/etape1](docs/etape1).
+`colab/tout.sh` enchaîne ces étapes sur Google Colab. Pour la courbe : `python -m encre.budget --config colab/etape2.json --graines 0 1 2`, puis `python -m encre.courbe --entree sorties`. Les chiffres bruts sont dans [docs/etape1](docs/etape1) et [docs/etape2](docs/etape2).
 
 ## Suite prévue
 
-Mesurer combien d'encre annotée il faut pour lire un segment, puis un rouleau, jamais vu. Le protocole et l'avancement sont dans le [journal](JOURNAL.md).
+Essayer ces modèles sur un autre rouleau, sans aucune annotation de ce rouleau. Le protocole et l'avancement sont dans le [journal](JOURNAL.md).
 
 ## Données et citation
 
