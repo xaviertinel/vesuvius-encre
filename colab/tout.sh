@@ -9,7 +9,7 @@ quoi="${1:-essai}"; [ $# -gt 0 ] && shift
 faire paquets pip install -q numcodecs requests
 faire tests python -m unittest discover -v -t . -s tests
 faire donnees_essai python -m encre.donnees --extrait 768 --dossier donnees/essai
-rm -rf sorties/essai  # sinon l.essai reprendrait une sauvegarde d.une ancienne version
+rm -rf sorties/essai  # sinon l'essai reprendrait une sauvegarde d'une ancienne version
 faire essai python -m encre.entrainer --config colab/essai.json
 # L'essai se mesure sur la validation : le segment de test ne sert qu'aux vrais résultats.
 faire mesure_essai python -m encre.predire --modele sorties/essai/meilleur.pt --segment w044 --donnees donnees/essai
