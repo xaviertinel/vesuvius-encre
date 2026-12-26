@@ -1,0 +1,6 @@
+donnees/
+sorties/
+__pycache__/
+*.pt
+*.npy
+.DS_Store

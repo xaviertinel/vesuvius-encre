@@ -1,0 +1,39 @@
+{
+  "segment": "w035",
+  "iteration": 2500,
+  "modele": {
+    "auc": 0.8501,
+    "auc_95": [
+      0.8057,
+      0.8948
+    ],
+    "precision_moyenne": 0.7289,
+    "hasard_precision": 0.3119,
+    "blocs": 44
+  },
+  "temoin_clarte_du_scan": {
+    "auc": 0.5343,
+    "auc_95": [
+      0.5055,
+      0.5583
+    ],
+    "precision_moyenne": 0.3387,
+    "hasard_precision": 0.3119,
+    "blocs": 44
+  },
+  "temoin_non_entraine": {
+    "auc": 0.5025,
+    "auc_95": [
+      0.494,
+      0.5112
+    ],
+    "precision_moyenne": 0.3112,
+    "hasard_precision": 0.3119,
+    "blocs": 44
+  },
+  "planche_y_x_cote": [
+    640,
+    1152,
+    1024
+  ]
+}

@@ -1,0 +1,2 @@
+{"donnees": "donnees", "sortie": "sorties/etape1_g4", "graine": 42, "cote": 128, "lot": 64, "base": 32,
+ "pas": 0.001, "ema": 0.999, "iterations": 20000, "mesure_tous_les": 1000}

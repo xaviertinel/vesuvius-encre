@@ -1,0 +1,12 @@
+{
+  "donnees": "donnees",
+  "sortie": "sorties/etape1",
+  "graine": 42,
+  "cote": 128,
+  "lot": 32,
+  "base": 32,
+  "pas": 0.001,
+  "ema": 0.999,
+  "iterations": 5000,
+  "mesure_tous_les": 500
+}

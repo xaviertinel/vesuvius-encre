@@ -1,0 +1,2 @@
+{"donnees": "donnees/essai", "sortie": "sorties/essai", "graine": 42, "cote": 128, "lot": 8, "base": 16,
+ "pas": 0.002, "ema": 0.9, "iterations": 200, "mesure_tous_les": 100}
