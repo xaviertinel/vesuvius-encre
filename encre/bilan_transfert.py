@@ -61,7 +61,7 @@ def dessiner(lignes, chemin):
     ax.set_ylabel("AUC (un point = un entraînement)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=0.25)
-    ax.legend(frameon=False, loc="upper right")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9)
     fig.tight_layout()
     fig.savefig(chemin)
 

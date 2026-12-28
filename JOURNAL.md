@@ -18,6 +18,38 @@ Protocole du 2026-12-28, écrit avant tout calcul sur les autres rouleaux.
 - **Vérification de la chaîne** : seulement sur `w044`, jamais sur les segments de test
 - **Limites connues** : les annotations de ces scans ont été transférées d'un scan à l'autre, avec un décalage possible. PHerc. 0814 n'a qu'un petit segment. Les autres rouleaux ne servent ni à l'entraînement ni au choix de la version
 
+### Résultats
+
+![Score par rouleau](docs/etape3/transfert.png)
+
+| Rouleau | Segments | Surface annotée | `reduit`, moyenne (3 essais) | `natif`, moyenne | Clarté seule | Règle |
+|---|---|---|---|---|---|---|
+| PHerc. 0139, `w035` (même rouleau) | 1 | 0,94 cm² | 0,827 (0,815 à 0,842) | 0,754 | 0,561 | passe |
+| PHerc. 1667 | 6 | 25,18 cm² | 0,679 (0,675 à 0,681) | 0,681 | 0,556 | passe |
+| PHerc. Paris 4 | 8 | 82,08 cm² | 0,662 (0,647 à 0,689) | 0,565 | 0,536 | passe |
+| PHerc. 0814 | 1 | 0,40 cm² | 0,884 (0,878 à 0,893) | 0,768 | 0,564 | passe |
+
+Le modèle non entraîné donne 0,50 à 0,51 partout.
+
+- **Le modèle passe sur les trois autres rouleaux** selon la règle fixée d'avance, sans aucune annotation de ces rouleaux
+- **Mais le signal reste modeste sur les deux grands** : environ 0,67, contre 0,83 sur un segment nouveau du même rouleau
+- **Un segment échoue presque** : `phercparis4-w02` donne 0,525 à 0,567 selon l'essai, contre 0,521 pour la clarté. Dans Paris 4, les segments vont de 0,525 à 0,781. La moyenne cache donc de gros écarts
+- **S'entraîner sur le même type de scan aide souvent** : +0,07 sur `w035`, +0,10 sur Paris 4, +0,12 sur PHerc. 0814, rien sur PHerc. 1667. Les annotations d'entraînement ont aussi été transférées d'un scan à l'autre : on ne peut pas attribuer cet écart au scan seul
+- **PHerc. 0814 est à prendre avec prudence** : un seul segment, 0,40 cm², 13 blocs
+- **Le contrôle prévu n'apprend rien** : pour les 3 essais, la version choisie sur `w044` est justement la dernière itération. Le score de validation montait encore à 2 500 itérations : un entraînement plus long pourrait aider
+
+Vérifications : aucun morceau de scan manquant ne touche une zone annotée. Calculs et code relus par un agent neuf, moyennes recalculées à part.
+
+Limites :
+
+- Les 3 essais mesurent le hasard de l'entraînement, pas la variété des segments ni des rouleaux
+- Les rouleaux n'ont ni les mêmes segments ni les mêmes annotations : on ne peut pas les classer par difficulté
+- `w044` porte 1,62 cm² annotés sur le scan réduit, contre 1,04 sur le scan natif : les scores de validation des deux familles ne se comparent pas
+- Si d'autres modèles ont guidé les annotations, le score mesure en partie un accord avec eux
+- Un score n'est pas une lecture : aucun texte n'a été lu ni cherché
+
+Coût : 3 entraînements et 187 mesures, environ 2 h 30 de T4, 3,22 unités Colab. Chiffres bruts dans [docs/etape3](docs/etape3/resultats.json).
+
 ## Étape 2 : combien d'encre annotée faut-il ?
 
 Protocole du 2026-12-26, écrit avant le premier entraînement.
@@ -61,7 +93,8 @@ AUC de 0,850 sur `w035`, 0,786 sur `w044`. Détails dans le [README](README.md).
 
 ## Idées pour la suite
 
-1. Tester sur un autre rouleau, sans aucune annotation de ce rouleau
-2. Ajouter peu à peu des annotations du nouveau rouleau, et refaire la courbe
+1. Fait à l'étape 3 : tester sur un autre rouleau, sans aucune annotation de ce rouleau
+2. Ajouter peu à peu des annotations du nouveau rouleau, et refaire la courbe. À faire sur Paris 4, le plus annoté : combien de cm² pour passer de 0,66 à 0,80 ?
 3. Répartir les annotations en petites zones dispersées ou en une seule grande zone : qu'est-ce qui aide le plus ?
 4. Échanger les rôles des segments, pour savoir si `w035` est un segment facile
+5. Entraîner plus longtemps, ou sur les 8 segments de PHerc. 0139 annotés sur le scan réduit hors `w035` : le score de validation montait encore
