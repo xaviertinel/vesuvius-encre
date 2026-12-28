@@ -55,7 +55,7 @@ class Tireur:
                 points = max(self.points[k], key=len)
             y, x = divmod(int(points[self.alea.integers(len(points))]), e.shape[1])
             y, x = (int(np.clip(a - self.alea.integers(c), 0, t - c)) for a, t in ((y, e.shape[0]), (x, e.shape[1])))
-            z = seg.COUCHE_ANNOTEE - PROFONDEUR // 2 + int(self.alea.integers(-2, 3))
+            z = v.shape[0] // 2 - PROFONDEUR // 2 + int(self.alea.integers(-2, 3))
             coupe = np.s_[y:y + c, x:x + c]
             tour, miroir = int(self.alea.integers(4)), self.alea.random() < 0.5
             for liste, t in ((xs, v[(slice(z, z + PROFONDEUR), *coupe)]), (es, e[coupe]), (ms, m[coupe])):

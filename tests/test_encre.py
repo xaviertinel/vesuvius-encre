@@ -6,11 +6,12 @@ import torch
 
 from encre import segments as seg
 from encre.budget import reduire
-from encre.donnees import zone_dense
+from encre.donnees import reduire_z, zone_dense
 from encre.entrainer import Tireur, perte
 from encre.mesure import auc, comptes, precision_moyenne, resumer
 from encre.modele import PROFONDEUR, Lecteur
 from encre.predire import carte
+from encre.transfert import clarte
 
 
 class Mesure(unittest.TestCase):
@@ -93,7 +94,40 @@ class Modele(unittest.TestCase):
         self.assertTrue((c[200:, :200] > 0).all())
 
 
+class ScansReduits(unittest.TestCase):
+    def test_reduire_z_prend_les_couches_13_a_97(self):
+        alea = np.random.default_rng(0)
+        b = alea.integers(0, 256, (109, 8, 9), dtype=np.uint8)
+        r = reduire_z(b)
+        self.assertEqual((r.shape, r.dtype), ((21, 8, 9), np.uint8))
+        for k in (0, 10, 20):
+            self.assertTrue((r[k] == np.rint(b[13 + 4 * k:17 + 4 * k].mean(0))).all())
+
+    def test_la_fenetre_est_centree_sur_la_couche_annotee(self):
+        class Milieu(torch.nn.Module):  # normalisé, seul le carré marqué ressort
+            def forward(self, x):
+                return x[:, PROFONDEUR // 2] * 4
+        for couches in (21, 28):
+            v = np.full((couches, 256, 256), 50, np.uint8); v[couches // 2, 64:128, 64:128] = 250
+            c = carte(Milieu(), v, torch.device("cpu"))
+            self.assertGreater(c[80:110, 80:110].min(), 200)
+            self.assertLess(c[180:, 180:].max(), 140)
+
+    def test_clarte_seulement_dans_les_blocs_annotes(self):
+        v = np.full((21, 512, 512), 90, np.uint8); v[8:13, :256, :256] = 120
+        m = np.zeros((512, 512), bool); m[10:20, 10:20] = True
+        s = clarte(v, m)
+        self.assertEqual((s[15, 15], s[400, 400]), (120, 0))
+
+
 class Decoupage(unittest.TestCase):
+    def test_scans_reduits_separes(self):
+        self.assertFalse({seg.VALIDATION_REDUIT, *seg.ENTRAINEMENT_REDUIT} & set(seg.TESTS_REDUITS))
+        publics = lambda noms: {seg.REDUITS[n].split("/")[2] for n in noms}
+        self.assertEqual(publics(seg.ENTRAINEMENT_REDUIT), {seg.DOSSIERS[n] for n in seg.ENTRAINEMENT})
+        self.assertEqual(publics([seg.VALIDATION_REDUIT]), {seg.DOSSIERS[seg.VALIDATION]})
+        self.assertEqual(len(publics(seg.REDUITS)), len(seg.REDUITS))
+
     def test_segments_separes(self):
         self.assertFalse({seg.TEST, seg.VALIDATION} & set(seg.ENTRAINEMENT))
         tours = lambda n: int(n[1:])

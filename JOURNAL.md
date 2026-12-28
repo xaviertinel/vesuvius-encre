@@ -2,6 +2,22 @@
 
 Chaque protocole est écrit et publié avant les résultats. Les résultats décevants restent ici.
 
+## Étape 3 : le modèle marche-t-il sur un autre rouleau ?
+
+Protocole du 2026-12-28, écrit avant tout calcul sur les autres rouleaux.
+
+- **Question** : un modèle entraîné sur PHerc. 0139 seulement repère-t-il l'encre de trois autres rouleaux, sans aucune annotation de ces rouleaux ?
+- **Piège à éviter** : les autres rouleaux ne sont annotés que sur un autre type de scan (2,4 µm à 78 keV, réduit à 9,6 µm avec la recette officielle, au lieu de 9,362 µm à 113 keV). Un échec pourrait venir du scan et non du rouleau
+- **Deux familles de modèles**, mêmes segments d'entraînement (`w039`, `w040`, `w041`), même validation (`w044`), mêmes réglages, 2 500 itérations, 3 graines chacune :
+  - `natif` : les 3 modèles à 100 % de l'étape 2, déjà entraînés sur le scan à 9,362 µm
+  - `reduit` : 3 nouveaux modèles, entraînés sur le scan réduit des mêmes segments
+- **Tests** : `w035` sur le scan réduit (même rouleau), puis tous les segments annotés de PHerc. 1667 (6), PHerc. Paris 4 (8) et PHerc. 0814 (1). Aucun segment n'est écarté
+- **Mesure principale** : AUC de `reduit` par segment, puis moyenne simple des segments de chaque rouleau, avec la version choisie sur `w044`. Contrôle : la dernière itération
+- **Témoins** : la clarté du scan seule, dans le sens le plus favorable pour chaque segment, et un modèle non entraîné
+- **Règle fixée d'avance** : on dira que le modèle passe sur un rouleau si les 3 graines de `reduit` dépassent toutes 0,55 et la clarté seule, en moyenne sur ce rouleau
+- **Vérification de la chaîne** : seulement sur `w044`, jamais sur les segments de test
+- **Limites connues** : les annotations de ces scans ont été transférées d'un scan à l'autre, avec un décalage possible. PHerc. 0814 n'a qu'un petit segment. Les autres rouleaux ne servent ni à l'entraînement ni au choix de la version
+
 ## Étape 2 : combien d'encre annotée faut-il ?
 
 Protocole du 2026-12-26, écrit avant le premier entraînement.

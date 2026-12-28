@@ -1,0 +1,2 @@
+{"donnees": "donnees/reduit", "natifs": "donnees/modeles_natifs", "sortie": "sorties/etape3", "cote": 128, "lot": 32,
+ "base": 32, "pas": 0.001, "ema": 0.999, "iterations": 2500, "mesure_tous_les": 250}

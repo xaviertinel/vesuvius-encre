@@ -19,11 +19,12 @@ from .modele import PROFONDEUR, Lecteur, calcul, normaliser
 def carte(modele, volume, ou, zone=None, cote=128, lot=64):
     """Carte d'encre de 0 à 255. `zone` limite le calcul aux carrés qui la touchent."""
     modele.eval()
-    _, h, l = volume.shape
-    pas, z = cote // 2, seg.COUCHE_ANNOTEE - PROFONDEUR // 2
+    couches, h, l = volume.shape
+    milieu = couches // 2
+    pas, z = cote // 2, milieu - PROFONDEUR // 2
     debuts = lambda t: sorted({*range(0, t - cote, pas), t - cote})
     coins = [(y, x) for y in debuts(h) for x in debuts(l)
-             if (zone[y:y + cote, x:x + cote].any() if zone is not None else volume[seg.COUCHE_ANNOTEE, y:y + cote, x:x + cote].any())]
+             if (zone[y:y + cote, x:x + cote].any() if zone is not None else volume[milieu, y:y + cote, x:x + cote].any())]
     f = np.hanning(cote + 2)[1:-1]
     fenetre = np.outer(f, f).astype(np.float32)
     somme, poids = np.zeros((h, l), np.float32), np.zeros((h, l), np.float32)
