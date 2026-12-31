@@ -23,6 +23,44 @@ Protocole du 2026-12-31, écrit avant tout entraînement sur Paris 4.
 - **Question annexe** : avec les 39,6 cm², le score change-t-il sur les rouleaux qui n'ont rien reçu (PHerc. 1667 et 0814) et sur `w035` ?
 - **Limites connues** : les scores de l'étape 3 sur ces segments étaient déjà connus au moment du découpage. Des blocs dispersés sont plus variés qu'une seule zone de même surface : le résultat ne vaut que pour cette façon d'annoter. Le nombre d'itérations est fixe, ce qui peut désavantager les grandes surfaces
 
+### Résultats
+
+![Score selon la surface ajoutée](docs/etape4/ajout.png)
+
+| Entraînement | Surface de Paris 4 | AUC moyenne | Les 3 essais | Aide | Atteint 0,80 |
+|---|---|---|---|---|---|
+| PHerc. 0139 seul (étape 3) | 0 | 0,664 | 0,656 / 0,695 / 0,642 | | non |
+| `mixte` | 0,53 cm² | 0,869 | 0,839 / 0,891 / 0,877 | oui | oui |
+| `mixte` | 2,04 cm² | 0,909 | 0,888 / 0,925 / 0,914 | oui | oui |
+| `seul`, sans PHerc. 0139 | 2,04 cm² | **0,964** | 0,957 / 0,967 / 0,967 | oui | oui |
+| `mixte` | 8,01 cm² | 0,925 | 0,918 / 0,925 / 0,933 | oui | oui |
+| `mixte` | 39,6 cm² | 0,937 | 0,934 / 0,936 / 0,942 | oui | oui |
+
+La clarté du scan seule donne 0,542.
+
+- **La plus petite surface testée suffit** : avec 0,5 cm² annoté, en 12 à 14 petits blocs dispersés, les 3 essais dépassent 0,80 en moyenne. Rien n'a été testé en dessous : ce n'est pas un minimum
+- **C'est une moyenne** : à 0,5 cm², le segment le plus difficile (`w02`) donne 0,757 à 0,834 selon l'essai. Il était à 0,55 sans annotation
+- **Ensuite, le gain ralentit** : de 2 à 39,6 cm², le mélange ne gagne que 0,03. Le nombre d'itérations est fixe : on ne peut pas parler de plafond
+- **PHerc. 0139 n'aide plus, selon la règle fixée d'avance** : à 2 cm², Paris 4 seul fait mieux pour les 3 graines (+0,04 à +0,07). Attention, `seul` voit deux fois plus de carrés de Paris 4 que `mixte` (environ 80 000 contre 40 000). On ne peut pas dire si l'ancien rouleau gêne ou s'il prend seulement du temps d'entraînement
+- **Un rouleau de plus n'aide pas ailleurs** : avec 39,6 cm² de Paris 4, PHerc. 1667 baisse de 0,678 à 0,639, pour les 3 graines. `w035` (0,827 puis 0,835) et PHerc. 0814 (0,884 puis 0,890) ne bougent presque pas
+
+**Un score aussi haut est suspect, donc vérifié** :
+
+- Une relecture du code et des chiffres par un agent neuf n'a trouvé ni fuite ni bug, et le recalcul des 84 mesures concorde
+- Entraînement et test ne partagent pas de papyrus : distances dans [docs/etape4/voisins.json](docs/etape4/voisins.json), refaites avec `python -m encre.voisins`
+- Sur un extrait dense de quatre segments, aucune couche du scan ne sépare l'encre à elle seule (AUC de 0,40 à 0,60)
+- Du scan manque sous moins de 0,02 % des pixels annotés (`w01`, `w02` et `w06`). L'étape 3 disait « aucun » : c'est presque vrai, à quelques centaines de pixels près
+- **Reste un doute** : si d'autres modèles ont guidé les annotations de Paris 4, une partie du score mesure un accord avec eux. La source ne le précise pas
+
+Limites :
+
+- Un seul nouveau rouleau et 4 segments de test : rien ne dit que 0,5 cm² suffise ailleurs
+- `seul` n'a été testé qu'à 2 cm² : on ne peut pas conclure que 2 cm² valent mieux que 39,6
+- Les 3 graines mesurent le hasard du tirage et de l'entraînement, pas la variété des segments
+- Un score n'est pas une lecture : aucun texte n'a été lu ni cherché
+
+Coût avec le contrôle ci-dessous : 15 entraînements et 156 mesures, 8,89 unités Colab. Chiffres bruts dans [docs/etape4](docs/etape4/resultats.json).
+
 ### Contrôle ajouté après les entraînements : le sens des couches
 
 Écrit le 2026-12-31 **après** avoir vu les scores de l'étape 4, mais avant ce calcul. Il est donc exploratoire.
@@ -31,6 +69,17 @@ Protocole du 2026-12-31, écrit avant tout entraînement sur Paris 4.
 - **Hypothèse** : les couches des scans ne sont pas rangées dans le même sens de profondeur
 - **Test** : les 3 modèles `reduit` de l'étape 3 (PHerc. 0139 seul) lisent chaque segment à l'endroit, puis avec la profondeur retournée. Aucun entraînement
 - **Règle** : on dira que le sens est opposé sur un rouleau si, en moyenne sur ses segments, le scan retourné gagne pour les 3 graines, alors qu'il perd pour les 3 graines sur `w035`
+
+**Résultat : hypothèse écartée.** Retourné, le scan donne un score proche du hasard sur presque tous les segments :
+
+| Rouleau | À l'endroit | Retourné |
+|---|---|---|
+| PHerc. 0139, `w035` | 0,827 | 0,544 |
+| PHerc. 1667 | 0,678 | 0,517 |
+| Paris 4, 4 segments de test | 0,664 | 0,517 |
+| PHerc. 0814 | 0,884 | 0,633 |
+
+Les couches sont donc rangées dans le même sens partout, et le modèle se sert bien de la profondeur. L'écart entre `mixte` et `seul` reste inexpliqué. Les scores à l'endroit redonnent exactement ceux de l'étape 3. Chiffres bruts dans [docs/etape4](docs/etape4/sens_des_couches.json).
 
 ## Étape 3 : le modèle marche-t-il sur un autre rouleau ?
 
@@ -124,7 +173,9 @@ AUC de 0,850 sur `w035`, 0,786 sur `w044`. Détails dans le [README](README.md).
 ## Idées pour la suite
 
 1. Fait à l'étape 3 : tester sur un autre rouleau, sans aucune annotation de ce rouleau
-2. Ajouter peu à peu des annotations du nouveau rouleau, et refaire la courbe. À faire sur Paris 4, le plus annoté : combien de cm² pour passer de 0,66 à 0,80 ?
+2. Fait à l'étape 4 : ajouter peu à peu des annotations de Paris 4
 3. Répartir les annotations en petites zones dispersées ou en une seule grande zone : qu'est-ce qui aide le plus ?
 4. Échanger les rôles des segments, pour savoir si `w035` est un segment facile
 5. Entraîner plus longtemps, ou sur les 8 segments de PHerc. 0139 annotés sur le scan réduit hors `w035` : le score de validation montait encore
+6. Paris 4 seul à 0,1, 0,5, 8 et 39,6 cm², et un mélange à 2 cm² deux fois plus long, pour savoir si PHerc. 0139 gêne vraiment ou prend seulement du temps d'entraînement. Trouver aussi la surface où le score passe sous 0,80
+7. Refaire l'étape 4 sur PHerc. 1667, pour savoir si 0,5 cm² suffit aussi sur un autre rouleau. Vérifier d'abord les distances entre segments

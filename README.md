@@ -38,10 +38,18 @@ Le modèle n'a appris que sur PHerc. 0139. Sans aucune annotation des autres rou
 
 Cela reste modeste sur les deux grands rouleaux, et un segment de Paris 4 échoue presque (0,55). Protocole, détails et réserves dans le [journal](JOURNAL.md).
 
+## Combien d'annotations du nouveau rouleau faut-il ?
+
+![Score selon la surface de Paris 4 ajoutée](docs/etape4/ajout.png)
+
+Peu : 0,5 cm² annoté de Paris 4, en petits blocs dispersés, fait passer l'AUC de 0,66 à 0,87 sur quatre segments de ce rouleau jamais vus. C'est la plus petite surface testée. Ces segments ne touchent pas ceux de l'entraînement.
+
+Surprise : 2 cm² de Paris 4 seul (0,96) font mieux que les mêmes 2 cm² mélangés à PHerc. 0139 (0,91). La cause n'est pas établie : sans mélange, le modèle voit aussi deux fois plus d'exemples de Paris 4. Un score aussi haut a été vérifié de plusieurs façons, sans trouver de fuite. Détails et réserves dans le [journal](JOURNAL.md).
+
 ## Limites
 
 - **Ce n'est pas une lecture.** On reconnaît des morceaux de lettres au bon endroit, pas un texte.
-- **Moins bon ailleurs.** Sur les deux autres rouleaux bien annotés, l'AUC tombe d'environ 0,83 à 0,67.
+- **Moins bon ailleurs.** Sur les deux autres rouleaux bien annotés, l'AUC tombe d'environ 0,83 à 0,67 sans annotation de ces rouleaux.
 - **Un seul segment de test.** Sur le segment de validation `w044`, l'AUC de l'étape 1 n'est que de 0,786 : le score varie beaucoup d'un segment à l'autre, et l'intervalle ci-dessus n'en tient pas compte.
 - **Zones annotées seulement.** Ailleurs, le modèle voit aussi des taches qu'on ne peut pas vérifier.
 - **Annotations imparfaites.** La méthode de tracé n'est pas détaillée par la source. Si d'autres modèles ont guidé le tracé, le score mesure en partie un accord avec eux.
@@ -60,11 +68,11 @@ python -m encre.entrainer --config colab/etape1.json
 python -m encre.predire --modele sorties/etape1/meilleur.pt
 ```
 
-`colab/tout.sh` enchaîne ces étapes sur Google Colab. Pour la courbe : `python -m encre.budget --config colab/etape2.json --graines 0 1 2`, puis `python -m encre.courbe --entree sorties`. Pour les autres rouleaux : `colab/tout.sh transfert colab/etape3.json 0 1 2`, avec les modèles à 100 % de l'étape 2 copiés dans `donnees/modeles_natifs/graine0.pt` à `graine2.pt`, puis `python -m encre.bilan_transfert --entree sorties`. Les chiffres bruts sont dans [docs/etape1](docs/etape1), [docs/etape2](docs/etape2) et [docs/etape3](docs/etape3).
+`colab/tout.sh` enchaîne ces étapes sur Google Colab. Pour la courbe : `python -m encre.budget --config colab/etape2.json --graines 0 1 2`, puis `python -m encre.courbe --entree sorties`. Pour les autres rouleaux : `colab/tout.sh transfert colab/etape3.json 0 1 2`, avec les modèles à 100 % de l'étape 2 copiés dans `donnees/modeles_natifs/graine0.pt` à `graine2.pt`, puis `python -m encre.bilan_transfert --entree sorties`. Pour l'ajout de Paris 4 : `colab/tout.sh ajout colab/etape4.json 0 1 2`, puis `python -m encre.bilan_ajout --entree sorties`. Les chiffres bruts sont dans [docs/etape1](docs/etape1), [docs/etape2](docs/etape2), [docs/etape3](docs/etape3) et [docs/etape4](docs/etape4).
 
 ## Suite prévue
 
-Ajouter peu à peu des annotations d'un nouveau rouleau, pour savoir combien il en faut. Le protocole et l'avancement sont dans le [journal](JOURNAL.md).
+Comprendre pourquoi Paris 4 seul fait mieux que le mélange, puis refaire l'essai sur un autre rouleau. Le protocole et l'avancement sont dans le [journal](JOURNAL.md).
 
 ## Données et citation
 

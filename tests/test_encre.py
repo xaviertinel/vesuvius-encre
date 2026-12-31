@@ -13,6 +13,7 @@ from encre.mesure import auc, comptes, precision_moyenne, resumer
 from encre.modele import PROFONDEUR, Lecteur
 from encre.predire import carte
 from encre.transfert import clarte
+from encre.voisins import VOXEL_UM, points, proches
 
 
 class Mesure(unittest.TestCase):
@@ -142,6 +143,15 @@ class Ajout(unittest.TestCase):
         self.assertTrue(np.allclose(t.chance, [0.5, 1 / 3, 1 / 6]))
         self.assertEqual(t.lot(4)[0].shape, (4, PROFONDEUR, 128, 128))
         self.assertTrue(np.allclose(Tireur(d, 128, 0).chance, [1 / 13, 8 / 13, 4 / 13]))
+
+
+class Voisins(unittest.TestCase):
+    def test_deux_feuilles_paralleles(self):
+        y, x = np.mgrid[0:40, 0:40] * 20.0 + 100
+        feuille = lambda um: np.stack([x, y, np.full_like(x, 500 + um / VOXEL_UM)], -1).astype(np.float32)
+        m = np.ones((640, 640), bool)
+        a, b, c = points(feuille(0), m, 1), points(feuille(30), m, 5), points(feuille(900), m, 5)
+        self.assertEqual((proches(a, b, 60), proches(a, c, 60), proches(a, c, 250)), (1.0, 0.0, 0.0))
 
 
 class Decoupage(unittest.TestCase):

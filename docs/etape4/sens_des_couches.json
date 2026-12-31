@@ -1,0 +1,866 @@
+[
+ {
+  "segment": "pherc0139-w035",
+  "modele": "endroit_g0",
+  "auc": 0.8235,
+  "auc_95": [
+   0.7714,
+   0.8781
+  ],
+  "precision_moyenne": 0.7117,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0139-w035",
+  "modele": "endroit_g1",
+  "auc": 0.8146,
+  "auc_95": [
+   0.7518,
+   0.8784
+  ],
+  "precision_moyenne": 0.7149,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0139-w035",
+  "modele": "endroit_g2",
+  "auc": 0.8422,
+  "auc_95": [
+   0.7945,
+   0.8883
+  ],
+  "precision_moyenne": 0.7297,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0139-w035",
+  "modele": "retourne_g0",
+  "auc": 0.5726,
+  "auc_95": [
+   0.4996,
+   0.6436
+  ],
+  "precision_moyenne": 0.396,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0139-w035",
+  "modele": "retourne_g1",
+  "auc": 0.5119,
+  "auc_95": [
+   0.4517,
+   0.5812
+  ],
+  "precision_moyenne": 0.3469,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0139-w035",
+  "modele": "retourne_g2",
+  "auc": 0.5467,
+  "auc_95": [
+   0.4872,
+   0.6021
+  ],
+  "precision_moyenne": 0.367,
+  "hasard_precision": 0.3155,
+  "blocs": 46
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "endroit_g0",
+  "auc": 0.8928,
+  "auc_95": [
+   0.8516,
+   0.9258
+  ],
+  "precision_moyenne": 0.8092,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "endroit_g1",
+  "auc": 0.878,
+  "auc_95": [
+   0.8546,
+   0.9061
+  ],
+  "precision_moyenne": 0.7986,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "endroit_g2",
+  "auc": 0.8807,
+  "auc_95": [
+   0.8512,
+   0.9193
+  ],
+  "precision_moyenne": 0.7861,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "retourne_g0",
+  "auc": 0.6471,
+  "auc_95": [
+   0.5783,
+   0.6889
+  ],
+  "precision_moyenne": 0.4648,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "retourne_g1",
+  "auc": 0.6509,
+  "auc_95": [
+   0.5923,
+   0.7023
+  ],
+  "precision_moyenne": 0.454,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc0814-46527",
+  "modele": "retourne_g2",
+  "auc": 0.6003,
+  "auc_95": [
+   0.5341,
+   0.6512
+  ],
+  "precision_moyenne": 0.3765,
+  "hasard_precision": 0.2961,
+  "blocs": 13
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "endroit_g0",
+  "auc": 0.6888,
+  "auc_95": [
+   0.6529,
+   0.7221
+  ],
+  "precision_moyenne": 0.4767,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "endroit_g1",
+  "auc": 0.6791,
+  "auc_95": [
+   0.6446,
+   0.7109
+  ],
+  "precision_moyenne": 0.4783,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "endroit_g2",
+  "auc": 0.6877,
+  "auc_95": [
+   0.655,
+   0.718
+  ],
+  "precision_moyenne": 0.4754,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "retourne_g0",
+  "auc": 0.5527,
+  "auc_95": [
+   0.5085,
+   0.5963
+  ],
+  "precision_moyenne": 0.3556,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "retourne_g1",
+  "auc": 0.5218,
+  "auc_95": [
+   0.4862,
+   0.5564
+  ],
+  "precision_moyenne": 0.3219,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w013",
+  "modele": "retourne_g2",
+  "auc": 0.5097,
+  "auc_95": [
+   0.475,
+   0.5485
+  ],
+  "precision_moyenne": 0.3159,
+  "hasard_precision": 0.3013,
+  "blocs": 106
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "endroit_g0",
+  "auc": 0.6206,
+  "auc_95": [
+   0.5981,
+   0.6479
+  ],
+  "precision_moyenne": 0.3221,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "endroit_g1",
+  "auc": 0.6209,
+  "auc_95": [
+   0.5962,
+   0.6485
+  ],
+  "precision_moyenne": 0.3198,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "endroit_g2",
+  "auc": 0.6162,
+  "auc_95": [
+   0.5928,
+   0.6448
+  ],
+  "precision_moyenne": 0.3202,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "retourne_g0",
+  "auc": 0.5384,
+  "auc_95": [
+   0.5153,
+   0.5636
+  ],
+  "precision_moyenne": 0.2472,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "retourne_g1",
+  "auc": 0.4922,
+  "auc_95": [
+   0.4702,
+   0.5153
+  ],
+  "precision_moyenne": 0.2243,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w018",
+  "modele": "retourne_g2",
+  "auc": 0.498,
+  "auc_95": [
+   0.4772,
+   0.5211
+  ],
+  "precision_moyenne": 0.2269,
+  "hasard_precision": 0.2277,
+  "blocs": 430
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "endroit_g0",
+  "auc": 0.6603,
+  "auc_95": [
+   0.6205,
+   0.6966
+  ],
+  "precision_moyenne": 0.3696,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "endroit_g1",
+  "auc": 0.6572,
+  "auc_95": [
+   0.6159,
+   0.696
+  ],
+  "precision_moyenne": 0.3653,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "endroit_g2",
+  "auc": 0.6584,
+  "auc_95": [
+   0.6192,
+   0.697
+  ],
+  "precision_moyenne": 0.3678,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "retourne_g0",
+  "auc": 0.5592,
+  "auc_95": [
+   0.5203,
+   0.5959
+  ],
+  "precision_moyenne": 0.2801,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "retourne_g1",
+  "auc": 0.5085,
+  "auc_95": [
+   0.4686,
+   0.5473
+  ],
+  "precision_moyenne": 0.2507,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w023",
+  "modele": "retourne_g2",
+  "auc": 0.5138,
+  "auc_95": [
+   0.4754,
+   0.5498
+  ],
+  "precision_moyenne": 0.2525,
+  "hasard_precision": 0.2398,
+  "blocs": 176
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "endroit_g0",
+  "auc": 0.6711,
+  "auc_95": [
+   0.614,
+   0.7443
+  ],
+  "precision_moyenne": 0.411,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "endroit_g1",
+  "auc": 0.6627,
+  "auc_95": [
+   0.6008,
+   0.7348
+  ],
+  "precision_moyenne": 0.4036,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "endroit_g2",
+  "auc": 0.6577,
+  "auc_95": [
+   0.5877,
+   0.7337
+  ],
+  "precision_moyenne": 0.3989,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "retourne_g0",
+  "auc": 0.5623,
+  "auc_95": [
+   0.4789,
+   0.6479
+  ],
+  "precision_moyenne": 0.3323,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "retourne_g1",
+  "auc": 0.5181,
+  "auc_95": [
+   0.4293,
+   0.5977
+  ],
+  "precision_moyenne": 0.2922,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w028",
+  "modele": "retourne_g2",
+  "auc": 0.5206,
+  "auc_95": [
+   0.435,
+   0.6007
+  ],
+  "precision_moyenne": 0.29,
+  "hasard_precision": 0.2729,
+  "blocs": 36
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "endroit_g0",
+  "auc": 0.6954,
+  "auc_95": [
+   0.6058,
+   0.7756
+  ],
+  "precision_moyenne": 0.5168,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "endroit_g1",
+  "auc": 0.7456,
+  "auc_95": [
+   0.666,
+   0.8118
+  ],
+  "precision_moyenne": 0.5654,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "endroit_g2",
+  "auc": 0.7231,
+  "auc_95": [
+   0.641,
+   0.7932
+  ],
+  "precision_moyenne": 0.5393,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "retourne_g0",
+  "auc": 0.5476,
+  "auc_95": [
+   0.4813,
+   0.6115
+  ],
+  "precision_moyenne": 0.3182,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "retourne_g1",
+  "auc": 0.4998,
+  "auc_95": [
+   0.4413,
+   0.5566
+  ],
+  "precision_moyenne": 0.2913,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w029",
+  "modele": "retourne_g2",
+  "auc": 0.5,
+  "auc_95": [
+   0.4341,
+   0.5674
+  ],
+  "precision_moyenne": 0.2885,
+  "hasard_precision": 0.2936,
+  "blocs": 52
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "endroit_g0",
+  "auc": 0.7479,
+  "auc_95": [
+   0.6872,
+   0.808
+  ],
+  "precision_moyenne": 0.4899,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "endroit_g1",
+  "auc": 0.7136,
+  "auc_95": [
+   0.6494,
+   0.7789
+  ],
+  "precision_moyenne": 0.477,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "endroit_g2",
+  "auc": 0.7056,
+  "auc_95": [
+   0.6462,
+   0.7683
+  ],
+  "precision_moyenne": 0.4514,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "retourne_g0",
+  "auc": 0.5203,
+  "auc_95": [
+   0.4596,
+   0.5819
+  ],
+  "precision_moyenne": 0.2476,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "retourne_g1",
+  "auc": 0.4703,
+  "auc_95": [
+   0.4211,
+   0.5194
+  ],
+  "precision_moyenne": 0.222,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "pherc1667-w031",
+  "modele": "retourne_g2",
+  "auc": 0.4696,
+  "auc_95": [
+   0.4182,
+   0.5187
+  ],
+  "precision_moyenne": 0.222,
+  "hasard_precision": 0.238,
+  "blocs": 82
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "endroit_g0",
+  "auc": 0.6602,
+  "auc_95": [
+   0.6261,
+   0.6897
+  ],
+  "precision_moyenne": 0.3355,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "endroit_g1",
+  "auc": 0.7113,
+  "auc_95": [
+   0.6777,
+   0.7404
+  ],
+  "precision_moyenne": 0.4006,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "endroit_g2",
+  "auc": 0.6474,
+  "auc_95": [
+   0.6143,
+   0.6765
+  ],
+  "precision_moyenne": 0.3185,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "retourne_g0",
+  "auc": 0.5056,
+  "auc_95": [
+   0.4772,
+   0.5368
+  ],
+  "precision_moyenne": 0.2287,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "retourne_g1",
+  "auc": 0.4916,
+  "auc_95": [
+   0.463,
+   0.5221
+  ],
+  "precision_moyenne": 0.2218,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w00",
+  "modele": "retourne_g2",
+  "auc": 0.4865,
+  "auc_95": [
+   0.4599,
+   0.5158
+  ],
+  "precision_moyenne": 0.2186,
+  "hasard_precision": 0.2303,
+  "blocs": 175
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "endroit_g0",
+  "auc": 0.6649,
+  "auc_95": [
+   0.6345,
+   0.6905
+  ],
+  "precision_moyenne": 0.4045,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "endroit_g1",
+  "auc": 0.7192,
+  "auc_95": [
+   0.6893,
+   0.7438
+  ],
+  "precision_moyenne": 0.4793,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "endroit_g2",
+  "auc": 0.6514,
+  "auc_95": [
+   0.6225,
+   0.6765
+  ],
+  "precision_moyenne": 0.3921,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "retourne_g0",
+  "auc": 0.5044,
+  "auc_95": [
+   0.4799,
+   0.5274
+  ],
+  "precision_moyenne": 0.2643,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "retourne_g1",
+  "auc": 0.5101,
+  "auc_95": [
+   0.4826,
+   0.5359
+  ],
+  "precision_moyenne": 0.2648,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w01",
+  "modele": "retourne_g2",
+  "auc": 0.4944,
+  "auc_95": [
+   0.4694,
+   0.5193
+  ],
+  "precision_moyenne": 0.2548,
+  "hasard_precision": 0.2617,
+  "blocs": 276
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "endroit_g0",
+  "auc": 0.5501,
+  "auc_95": [
+   0.5042,
+   0.5904
+  ],
+  "precision_moyenne": 0.2635,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "endroit_g1",
+  "auc": 0.5673,
+  "auc_95": [
+   0.5217,
+   0.6118
+  ],
+  "precision_moyenne": 0.2743,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "endroit_g2",
+  "auc": 0.5253,
+  "auc_95": [
+   0.4864,
+   0.5673
+  ],
+  "precision_moyenne": 0.2423,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "retourne_g0",
+  "auc": 0.4938,
+  "auc_95": [
+   0.4541,
+   0.5325
+  ],
+  "precision_moyenne": 0.2297,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "retourne_g1",
+  "auc": 0.4852,
+  "auc_95": [
+   0.4429,
+   0.5295
+  ],
+  "precision_moyenne": 0.2206,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w02",
+  "modele": "retourne_g2",
+  "auc": 0.5002,
+  "auc_95": [
+   0.4579,
+   0.5367
+  ],
+  "precision_moyenne": 0.2315,
+  "hasard_precision": 0.2339,
+  "blocs": 160
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "endroit_g0",
+  "auc": 0.7487,
+  "auc_95": [
+   0.7124,
+   0.7777
+  ],
+  "precision_moyenne": 0.5239,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "endroit_g1",
+  "auc": 0.7811,
+  "auc_95": [
+   0.7485,
+   0.8093
+  ],
+  "precision_moyenne": 0.5778,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "endroit_g2",
+  "auc": 0.7442,
+  "auc_95": [
+   0.7087,
+   0.7751
+  ],
+  "precision_moyenne": 0.5083,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "retourne_g0",
+  "auc": 0.6207,
+  "auc_95": [
+   0.5843,
+   0.6563
+  ],
+  "precision_moyenne": 0.3813,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "retourne_g1",
+  "auc": 0.5604,
+  "auc_95": [
+   0.5271,
+   0.5975
+  ],
+  "precision_moyenne": 0.332,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ },
+ {
+  "segment": "phercparis4-w09",
+  "modele": "retourne_g2",
+  "auc": 0.5483,
+  "auc_95": [
+   0.5166,
+   0.5838
+  ],
+  "precision_moyenne": 0.3164,
+  "hasard_precision": 0.2841,
+  "blocs": 152
+ }
+]

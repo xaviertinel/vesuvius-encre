@@ -1,0 +1,150 @@
+{
+ "cases_60um": {
+  "phercparis4-w00": {
+   "phercparis4-w01": 0.0002,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w01": {
+   "phercparis4-w00": 0.0002,
+   "phercparis4-w02": 0.0232,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w02": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0413,
+   "phercparis4-w03": 0.0038,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w03": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.003,
+   "phercparis4-w05": 0.0001,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w05": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w06": 0.0154,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w06": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0417,
+   "phercparis4-w07": 0.0062,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w07": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0043,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w09": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0
+  }
+ },
+ "cases_250um": {
+  "phercparis4-w00": {
+   "phercparis4-w01": 0.1543,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w01": {
+   "phercparis4-w00": 0.1163,
+   "phercparis4-w02": 0.0853,
+   "phercparis4-w03": 0.0273,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w02": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.1964,
+   "phercparis4-w03": 0.1377,
+   "phercparis4-w05": 0.0051,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w03": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0362,
+   "phercparis4-w02": 0.1239,
+   "phercparis4-w05": 0.1835,
+   "phercparis4-w06": 0.0015,
+   "phercparis4-w07": 0.0,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w05": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0008,
+   "phercparis4-w03": 0.0479,
+   "phercparis4-w06": 0.1487,
+   "phercparis4-w07": 0.0352,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w06": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0004,
+   "phercparis4-w05": 0.3287,
+   "phercparis4-w07": 0.106,
+   "phercparis4-w09": 0.0
+  },
+  "phercparis4-w07": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0709,
+   "phercparis4-w06": 0.0822,
+   "phercparis4-w09": 0.02
+  },
+  "phercparis4-w09": {
+   "phercparis4-w00": 0.0,
+   "phercparis4-w01": 0.0,
+   "phercparis4-w02": 0.0,
+   "phercparis4-w03": 0.0,
+   "phercparis4-w05": 0.0,
+   "phercparis4-w06": 0.0,
+   "phercparis4-w07": 0.0634
+  }
+ }
+}
