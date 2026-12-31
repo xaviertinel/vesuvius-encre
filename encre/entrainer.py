@@ -35,14 +35,18 @@ def charger(nom, dossier, ou=None):
 class Tireur:
     """Tire des carrés centrés sur un pixel annoté, la moitié du temps sur de l'encre."""
 
-    def __init__(self, donnees, cote, graine):
-        self.donnees, self.cote = donnees, cote
+    def __init__(self, donnees, cote, graine, groupes=None, ou=None):
+        self.donnees, self.cote, self.ou = donnees, cote, ou
         self.alea = np.random.default_rng(graine)
         self.points = []
         for _, e, m in donnees:
             e, m = e.cpu().numpy(), m.cpu().numpy()
             self.points.append((np.flatnonzero(m & e), np.flatnonzero(m & ~e)))
         surface = np.array([sum(map(len, p)) for p in self.points], float)
+        if groupes:  # même chance pour chaque groupe (ici un rouleau), quelle que soit sa surface
+            groupes = np.array(groupes)
+            for g in set(groupes.tolist()):
+                surface[groupes == g] /= surface[groupes == g].sum()
         self.chance = surface / surface.sum()
 
     def lot(self, n):
@@ -61,11 +65,12 @@ class Tireur:
             for liste, t in ((xs, v[(slice(z, z + PROFONDEUR), *coupe)]), (es, e[coupe]), (ms, m[coupe])):
                 t = torch.rot90(t, tour, (-2, -1))
                 liste.append(t.flip(-1) if miroir else t)
-        x = normaliser(torch.stack(xs))
+        ou = self.ou or xs[0].device
+        x = normaliser(torch.stack(xs).to(ou))
         force = torch.from_numpy(self.alea.uniform((0.8, -0.2, 0), (1.2, 0.2, 0.15), (n, 3))).float().to(x.device)
         gain, decalage, bruit = (force[:, i].view(-1, 1, 1, 1) for i in range(3))
         x = x * gain + decalage + torch.randn_like(x) * bruit
-        return x, torch.stack(es).float(), torch.stack(ms).float()
+        return x, torch.stack(es).to(ou).float(), torch.stack(ms).to(ou).float()
 
 
 def perte(score, encre, masque):
@@ -82,7 +87,8 @@ def entrainer(cfg, donnees=None, validation=None):
     sortie = Path(cfg["sortie"])
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / "config.json").write_text(json.dumps(cfg, indent=2))
-    tireur = Tireur(donnees or [charger(n, cfg["donnees"], ou) for n in seg.ENTRAINEMENT], cfg["cote"], cfg["graine"])
+    tireur = Tireur(donnees or [charger(n, cfg["donnees"], ou) for n in seg.ENTRAINEMENT], cfg["cote"], cfg["graine"],
+                    cfg.get("groupes"), ou)
     validation = validation or charger(seg.VALIDATION, cfg["donnees"])
     modele = Lecteur(cfg["base"]).to(ou)
     moyen = torch.optim.swa_utils.AveragedModel(modele, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(cfg["ema"]))

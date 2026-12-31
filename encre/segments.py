@@ -56,6 +56,12 @@ ENTRAINEMENT_REDUIT = ("pherc0139-w039", "pherc0139-w040", "pherc0139-w041")
 VALIDATION_REDUIT = "pherc0139-w028"
 TESTS_REDUITS = ("pherc0139-w035", *(n for n in REDUITS if not n.startswith("pherc0139")))
 
+# Étape 4. Les segments de Paris 4 se suivent dans l'enroulement : 00, 01, 02, 03, 05, 06, 07, 09, et
+# deux voisins directs se touchent. w03 et w07 séparent l'entraînement des tests et ne servent à rien.
+AJOUT = ("phercparis4-w05", "phercparis4-w06")
+TESTS_AJOUT = ("phercparis4-w00", "phercparis4-w01", "phercparis4-w02", "phercparis4-w09")
+AUTRES_AJOUT = tuple(n for n in TESTS_REDUITS if not n.startswith("phercparis4"))
+
 
 def url_volume(nom):
     if nom in REDUITS:

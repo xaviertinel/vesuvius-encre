@@ -3,3 +3,4 @@ numpy
 requests
 numcodecs
 pillow
+matplotlib

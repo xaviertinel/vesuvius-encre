@@ -2,6 +2,27 @@
 
 Chaque protocole est écrit et publié avant les résultats. Les résultats décevants restent ici.
 
+## Étape 4 : combien d'annotations d'un nouveau rouleau faut-il ajouter ?
+
+Protocole du 2026-12-31, écrit avant tout entraînement sur Paris 4.
+
+- **Question** : le modèle de l'étape 3, entraîné sur PHerc. 0139 seulement, donne environ 0,66 sur Paris 4. Combien de cm² annotés de Paris 4 faut-il ajouter pour atteindre 0,80 ?
+- **Piège évité** : les 8 segments de Paris 4 se suivent dans l'enroulement, et les voisins se touchent. Mesuré sur les maillages publics : jusqu'à 4 % des points annotés d'un segment sont à moins d'environ 60 µm de ceux d'un voisin, et jusqu'à 33 % à moins d'environ 250 µm
+- **Découpage, choisi sur cette géométrie** : entraînement sur `w05` et `w06` (39,6 cm²), test sur `w00`, `w01`, `w02` et `w09` (22,1 cm²). `w03` et `w07`, qui les séparent, ne servent à rien. Entre entraînement et test, il reste au plus 0,5 % de points à moins d'environ 250 µm, et aucun mesuré à moins de 60 µm
+- **Bras** :
+  - `mixte` : les 2,43 cm² de PHerc. 0139, plus 0,5, 2, 8 ou 39,6 cm² de Paris 4. Un carré d'entraînement sur deux vient de chaque rouleau
+  - `seul` : 2 cm² de Paris 4 sans PHerc. 0139, pour savoir si l'ancien rouleau aide encore
+  - Le point à 0 cm² est repris de l'étape 3 : mêmes réglages, mêmes graines, dernière itération
+- **Tirage** : par blocs de 2,5 mm au hasard dans `w05` et `w06`. Pour une graine donnée, les petites surfaces sont incluses dans les grandes
+- **Répétitions** : 3 graines, soit 15 entraînements de 2 500 itérations, réglages de l'étape 3
+- **Mesure principale** : AUC à la dernière itération, sans aucun choix de version, en moyenne simple des 4 segments de test
+- **Règles fixées d'avance**, sur cette moyenne :
+  - une surface « aide » si chacune des 3 graines dépasse la même graine à 0 cm²
+  - une surface « atteint 0,80 » si les 3 graines y arrivent
+  - PHerc. 0139 « aide encore » si, à 2 cm², `mixte` dépasse `seul` pour les 3 graines
+- **Question annexe** : avec les 39,6 cm², le score change-t-il sur les rouleaux qui n'ont rien reçu (PHerc. 1667 et 0814) et sur `w035` ?
+- **Limites connues** : les scores de l'étape 3 sur ces segments étaient déjà connus au moment du découpage. Des blocs dispersés sont plus variés qu'une seule zone de même surface : le résultat ne vaut que pour cette façon d'annoter. Le nombre d'itérations est fixe, ce qui peut désavantager les grandes surfaces
+
 ## Étape 3 : le modèle marche-t-il sur un autre rouleau ?
 
 Protocole du 2026-12-28, écrit avant tout calcul sur les autres rouleaux.

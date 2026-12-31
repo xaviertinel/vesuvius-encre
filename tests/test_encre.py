@@ -5,6 +5,7 @@ import numpy as np
 import torch
 
 from encre import segments as seg
+from encre.ajout import PIXEL_CM, composer
 from encre.budget import reduire
 from encre.donnees import reduire_z, zone_dense
 from encre.entrainer import Tireur, perte
@@ -120,7 +121,37 @@ class ScansReduits(unittest.TestCase):
         self.assertEqual((s[15, 15], s[400, 400]), (120, 0))
 
 
+class Ajout(unittest.TestCase):
+    def setUp(self):
+        alea = np.random.default_rng(0)
+        self.seg = lambda h: (torch.zeros((21, h, 512), dtype=torch.uint8), alea.random((h, 512)) < 0.3, np.ones((h, 512), bool))
+
+    def test_surfaces_et_groupes(self):
+        base, ajout = [self.seg(256)], [self.seg(2048), self.seg(1024)]
+        total = 3072 * 512 * PIXEL_CM ** 2
+        d, groupes, cm2 = composer("mixte-x", total / 4, base, ajout, 0)
+        self.assertEqual((len(d), groupes), (3, [0, 1, 1]))
+        self.assertAlmostEqual(cm2, total / 4, delta=0.07)
+        d, groupes, cm2 = composer("seul-x", None, base, ajout, 0)
+        self.assertEqual((len(d), groupes), (2, None))
+        self.assertAlmostEqual(cm2, total, places=2)
+
+    def test_un_carre_sur_deux_par_rouleau(self):
+        d, groupes, _ = composer("mixte-x", None, [self.seg(256)], [self.seg(2048), self.seg(1024)], 0)
+        t = Tireur(d, 128, 0, groupes, torch.device("cpu"))
+        self.assertTrue(np.allclose(t.chance, [0.5, 1 / 3, 1 / 6]))
+        self.assertEqual(t.lot(4)[0].shape, (4, PROFONDEUR, 128, 128))
+        self.assertTrue(np.allclose(Tireur(d, 128, 0).chance, [1 / 13, 8 / 13, 4 / 13]))
+
+
 class Decoupage(unittest.TestCase):
+    def test_ajout_separe_des_tests(self):
+        ordre = ["w00", "w01", "w02", "w03", "w05", "w06", "w07", "w09"]
+        rang = lambda n: ordre.index(n.split("-")[1])
+        for a in seg.AJOUT:
+            for t in seg.TESTS_AJOUT:
+                self.assertGreater(abs(rang(a) - rang(t)), 1)
+
     def test_scans_reduits_separes(self):
         self.assertFalse({seg.VALIDATION_REDUIT, *seg.ENTRAINEMENT_REDUIT} & set(seg.TESTS_REDUITS))
         publics = lambda noms: {seg.REDUITS[n].split("/")[2] for n in noms}

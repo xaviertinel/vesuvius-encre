@@ -1,0 +1,3 @@
+{"donnees": "donnees/reduit", "sortie": "sorties/etape4", "cote": 128, "lot": 32, "base": 32, "pas": 0.001,
+ "ema": 0.999, "iterations": 2500, "mesure_tous_les": 500,
+ "bras": {"mixte-0.5": 0.5, "mixte-2": 2, "seul-2": 2, "mixte-8": 8, "mixte-tout": null}}
