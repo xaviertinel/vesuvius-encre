@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tourne sur la machine Colab, détaché. Chaque étape doit réussir pour passer à la suivante.
-# Usage : colab/tout.sh essai | etape1 | budget CONFIG GRAINE... | transfert CONFIG GRAINE... | ajout CONFIG GRAINE...   Résultat dans suivi/etat.txt.
+# Usage : colab/tout.sh essai | etape1 | budget CONFIG GRAINE... | transfert CONFIG GRAINE... | ajout CONFIG GRAINE... | sens CONFIG GRAINE...   Résultat dans suivi/etat.txt.
 cd "$(dirname "$0")/.." && mkdir -p suivi
 trap 'echo "ECHEC pendant : $etape" > suivi/etat.txt' ERR
 set -eE -o pipefail
@@ -28,5 +28,9 @@ elif [ "$quoi" = ajout ]; then
   config="$1"; shift
   faire donnees python -c "import encre.segments as s; from encre.donnees import preparer; [preparer(n, 'donnees/reduit', 'donnees/annotations') for n in s.REDUITS if n not in ('phercparis4-w03', 'phercparis4-w07')]"
   faire entrainement python -m encre.ajout --config "$config" --graines "$@"
+elif [ "$quoi" = sens ]; then
+  config="$1"; shift
+  faire donnees python -c "import encre.segments as s; from encre.donnees import preparer; [preparer(n, 'donnees/reduit', 'donnees/annotations') for n in (*s.TESTS_AJOUT, *s.AUTRES_AJOUT)]"
+  faire entrainement python -m encre.sens --config "$config" --graines "$@"
 fi
 echo "FINI" > suivi/etat.txt

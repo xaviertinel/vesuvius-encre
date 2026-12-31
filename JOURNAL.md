@@ -23,6 +23,15 @@ Protocole du 2026-12-31, écrit avant tout entraînement sur Paris 4.
 - **Question annexe** : avec les 39,6 cm², le score change-t-il sur les rouleaux qui n'ont rien reçu (PHerc. 1667 et 0814) et sur `w035` ?
 - **Limites connues** : les scores de l'étape 3 sur ces segments étaient déjà connus au moment du découpage. Des blocs dispersés sont plus variés qu'une seule zone de même surface : le résultat ne vaut que pour cette façon d'annoter. Le nombre d'itérations est fixe, ce qui peut désavantager les grandes surfaces
 
+### Contrôle ajouté après les entraînements : le sens des couches
+
+Écrit le 2026-12-31 **après** avoir vu les scores de l'étape 4, mais avant ce calcul. Il est donc exploratoire.
+
+- **Pourquoi** : à 2 cm², Paris 4 seul fait mieux que le mélange (0,96 contre 0,91), et ce modèle échoue sur PHerc. 0139. Les deux rouleaux semblent se contredire
+- **Hypothèse** : les couches des scans ne sont pas rangées dans le même sens de profondeur
+- **Test** : les 3 modèles `reduit` de l'étape 3 (PHerc. 0139 seul) lisent chaque segment à l'endroit, puis avec la profondeur retournée. Aucun entraînement
+- **Règle** : on dira que le sens est opposé sur un rouleau si, en moyenne sur ses segments, le scan retourné gagne pour les 3 graines, alors qu'il perd pour les 3 graines sur `w035`
+
 ## Étape 3 : le modèle marche-t-il sur un autre rouleau ?
 
 Protocole du 2026-12-28, écrit avant tout calcul sur les autres rouleaux.
